@@ -1,0 +1,507 @@
+/* === ОСНОВНЫЕ ПЕРЕМЕННЫЕ === */
+:root {
+  /* ТЁМНАЯ ТЕМА (по умолчанию) */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-green: #10b981;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* === СВЕТЛАЯ ТЕМА — НОВАЯ ПАЛИТРА: КРАСНЫЙ → ОРАНЖЕВЫЙ → ЖЁЛТЫЙ === */
+body[data-theme="light"] {
+  --bg-primary: #fff9f0;
+  --bg-secondary: #fff2e6;
+  --text-primary: #252525;
+  --text-secondary: #6b6b6b;
+  --accent-red: #ef4444;
+  --accent-orange: #f97316;
+  --accent-yellow: #fbbf24;
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 2rem;
+  position: relative;
+  overflow-x: hidden;
+  transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === ГРАДИЕНТНЫЕ ПОЛОСКИ — ТЁМНАЯ ТЕМА === */
+body:not([data-theme="light"])::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(16, 185, 129, 0.05) 10px,
+    rgba(16, 185, 129, 0.05) 20px
+  ),
+  repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(59, 130, 246, 0.05) 10px,
+    rgba(59, 130, 246, 0.05) 20px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 15px,
+    rgba(139, 92, 246, 0.03) 15px,
+    rgba(139, 92, 246, 0.03) 30px
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* === ГРАДИЕНТНЫЕ ПОЛОСКИ — СВЕТЛАЯ ТЕМА === */
+body[data-theme="light"]::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 12px,
+    rgba(239, 68, 68, 0.08) 12px,
+    rgba(239, 68, 68, 0.08) 24px
+  ),
+  repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 12px,
+    rgba(249, 115, 22, 0.07) 12px,
+    rgba(249, 115, 22, 0.07) 24px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    rgba(251, 191, 36, 0.05) 18px,
+    rgba(251, 191, 36, 0.05) 36px
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* === СКРУГЛЁННЫЕ ФИГУРЫ — ТЁМНАЯ ТЕМА === */
+body:not([data-theme="light"])::after {
+  content: '';
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at center, var(--accent-green), transparent 70%);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  opacity: 0.3;
+  z-index: -1;
+  animation: pulse 6s infinite alternate;
+}
+
+body:not([data-theme="light"])::before {
+  content: '';
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle at center, var(--accent-blue), transparent 70%);
+  border-radius: 50%;
+  bottom: -80px;
+  left: -80px;
+  opacity: 0.2;
+  z-index: -1;
+  animation: pulse 8s infinite alternate-reverse;
+}
+
+body:not([data-theme="light"])::after {
+  content: '';
+  position: fixed;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle at center, var(--accent-purple), transparent 70%);
+  border-radius: 50%;
+  top: 70%;
+  right: 10%;
+  opacity: 0.15;
+  z-index: -1;
+  animation: pulse 10s infinite;
+}
+
+/* === СКРУГЛЁННЫЕ ФИГУРЫ — СВЕТЛАЯ ТЕМА === */
+body[data-theme="light"]::after {
+  content: '';
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at center, var(--accent-red), transparent 70%);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  opacity: 0.3;
+  z-index: -1;
+  animation: pulse 6s infinite alternate;
+}
+
+body[data-theme="light"]::before {
+  content: '';
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle at center, var(--accent-orange), transparent 70%);
+  border-radius: 50%;
+  bottom: -80px;
+  left: -80px;
+  opacity: 0.2;
+  z-index: -1;
+  animation: pulse 8s infinite alternate-reverse;
+}
+
+body[data-theme="light"]::after {
+  content: '';
+  position: fixed;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle at center, var(--accent-yellow), transparent 70%);
+  border-radius: 50%;
+  top: 70%;
+  right: 10%;
+  opacity: 0.15;
+  z-index: -1;
+  animation: pulse 10s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+/* === ОСНОВНОЙ КОНТЕНТ === */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: rgba(var(--bg-secondary-rgb), 0.7);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === ФОН-ГРАДИЕНТ В КОНТЕЙНЕРЕ — ТЁМНАЯ ТЕМА === */
+.container:not([data-theme="light"])::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(16, 185, 129, 0.1),
+    rgba(59, 130, 246, 0.1),
+    rgba(139, 92, 246, 0.1),
+    transparent
+  );
+  transform: rotate(15deg);
+  z-index: -1;
+  border-radius: 50%;
+  animation: swirl 15s linear infinite;
+}
+
+/* === ФОН-ГРАДИЕНТ В КОНТЕЙНЕРЕ — СВЕТЛАЯ ТЕМА === */
+.container[data-theme="light"]::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(239, 68, 68, 0.1),
+    rgba(249, 115, 22, 0.1),
+    rgba(251, 191, 36, 0.1),
+    transparent
+  );
+  transform: rotate(15deg);
+  z-index: -1;
+  border-radius: 50%;
+  animation: swirl 15s linear infinite;
+}
+
+@keyframes swirl {
+  0% { transform: rotate(0deg) translateX(-20%) translateY(-20%); }
+  100% { transform: rotate(360deg) translateX(-20%) translateY(-20%); }
+}
+
+/* === ЗАГОЛОВОК === */
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  transition: background 0.5s ease;
+}
+
+/* ТЁМНАЯ ТЕМА */
+body:not([data-theme="light"]) h1 {
+  background: linear-gradient(to right, var(--accent-green), var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* СВЕТЛАЯ ТЕМА */
+body[data-theme="light"] h1 {
+  background: linear-gradient(to right, var(--accent-red), var(--accent-orange), var(--accent-yellow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* === ФОРМА ДОБАВЛЕНИЯ === */
+#taskForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border-radius: 18px;
+  transition: all 0.5s ease;
+}
+
+/* ТЁМНАЯ ТЕМА */
+body:not([data-theme="light"]) #taskForm {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* СВЕТЛАЯ ТЕМА */
+body[data-theme="light"] #taskForm {
+  background: rgba(255, 230, 210, 0.4);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+#taskForm input, #taskForm select {
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  outline: none;
+  flex: 1;
+  min-width: 150px;
+  transition: all 0.3s ease;
+}
+
+/* СВЕТЛАЯ ТЕМА — поля ввода */
+body[data-theme="light"] #taskForm input,
+body[data-theme="light"] #taskForm select {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text-primary);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+#taskForm input:focus,
+#taskForm select:focus {
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.5);
+}
+
+/* СВЕТЛАЯ ТЕМА — фокус */
+body[data-theme="light"] #taskForm input:focus,
+body[data-theme="light"] #taskForm select:focus {
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.5);
+}
+
+#taskForm button {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+/* ТЁМНАЯ ТЕМА — кнопка */
+body:not([data-theme="light"]) #taskForm button {
+  background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+  color: white;
+}
+
+/* СВЕТЛАЯ ТЕМА — кнопка */
+body[data-theme="light"] #taskForm button {
+  background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+  color: white;
+}
+
+#taskForm button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* СВЕТЛАЯ ТЕМА — ховер */
+body[data-theme="light"] #taskForm button:hover {
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow));
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.5);
+}
+
+/* === ПОИСК И ФИЛЬТРЫ === */
+.search-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+}
+
+.search-filter input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    outline: none;
+    transition: all 0.3s ease;
+    min-width: 200px;
+}
+
+/* СВЕТЛАЯ ТЕМА — поле поиска */
+body[data-theme="light"] .search-filter input {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--text-primary);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.search-filter input:focus {
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.5);
+}
+
+/* СВЕТЛАЯ ТЕМА — фокус поиска */
+body[data-theme="light"] .search-filter input:focus {
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.5);
+}
+
+.search-filter select {
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    outline: none;
+    min-width: 120px;
+    transition: all 0.3s ease;
+}
+
+/* СВЕТЛАЯ ТЕМА — фильтр по статусу */
+body[data-theme="light"] .search-filter select {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--text-primary);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.search-filter select:focus {
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.5);
+}
+
+/* СВЕТЛАЯ ТЕМА — фокус фильтра */
+body[data-theme="light"] .search-filter select:focus {
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.5);
+}
+
+/* === КНОПКИ ФИЛЬТРАЦИИ === */
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: 1rem;
+}
+
+.filter-buttons button {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 80px;
+    text-align: center;
+}
+
+/* ТЁМНАЯ ТЕМА — кнопки фильтров */
+body:not([data-theme="light"]) .filter-buttons button {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body:not([data-theme="light"]) .filter-buttons button:hover {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--text-primary);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+body:not([data-theme="light"]) .filter-buttons button.active {
+    background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+    color: white;
+    border-color: transparent;
+}
+
+/* СВЕТЛАЯ ТЕМА — кнопки фильтров */
+body[data-theme="light"] .filter-buttons button {
+    background: rgba(255, 230, 210, 0.4);
+    color: var(--text-secondary);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+body[data-theme="light"] .filter-buttons button:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--text-primary);
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+body[data-theme="light"] .filter-buttons button.active {
+    background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+    color: white;
+    border-color: transparent;
+}
+
+/* === ОБЩИЙ СТИЛЬ ДЛЯ ВСЕХ КНОПОК ФИЛЬТРА === */
+.filter-buttons button:active {
+    transform: scale(0.98);
+}
+

@@ -1,0 +1,52 @@
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Планировщик задач</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📝 Планировщик задач</h1>
+      <div class="controls">
+        <button id="themeToggle">🌙 Темная тема</button>
+        <input id="searchInput" placeholder="🔍 Поиск по задачам..." />
+      </div>
+    </header>
+
+    <form id="taskForm">
+      <input type="text" id="taskText" placeholder="Новая задача..." required />
+      <select id="priority">
+        <option value="low">🔽 Низкий</option>
+        <option value="medium">🟡 Средний</option>
+        <option value="high">🔺 Высокий</option>
+      </select>
+      <select id="category">
+        <option value="work">💼 Работа</option>
+        <option value="study">📚 Учёба</option>
+        <option value="personal">❤️ Личное</option>
+      </select>
+      <button type="submit">➕ Добавить</button>
+    </form>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="completed">Выполненные</button>
+      <button class="filter-btn" data-filter="pending">В ожидании</button>
+      <button class="filter-btn" data-filter="work">💼 Работа</button>
+      <button class="filter-btn" data-filter="study">📚 Учёба</button>
+      <button class="filter-btn" data-filter="personal">❤️ Личное</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <div id="apiTasks" class="api-section">
+      <h3>📥 Загружено с API (первые 5)</h3>
+      <ul id="apiTaskList"></ul>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
